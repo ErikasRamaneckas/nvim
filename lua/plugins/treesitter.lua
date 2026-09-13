@@ -5,6 +5,7 @@ local parsers = {
     "html",
     "css",
     "javascript",
+    "json",
 }
 
 return {
