@@ -6,6 +6,8 @@ local parsers = {
     "css",
     "javascript",
     "json",
+    "yaml",
+    "neon",
 }
 
 return {
@@ -16,6 +18,12 @@ return {
         require("nvim-treesitter").install(parsers)
     end,
     config = function()
+        vim.filetype.add({
+            extension = { neon = "neon" },
+        })
+
+        vim.treesitter.language.register("yaml", "neon")
+
         vim.api.nvim_create_autocmd("FileType", {
             pattern = parsers,
             callback = function()
